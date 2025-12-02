@@ -1,0 +1,64 @@
+#ISCAS Power Estimation Tool
+
+A machine-learning powered power prediction system for ISCAS89 and ISCAS99 benchmark circuits.  
+This project models circuit power behavior, explains why power changes, and provides an interactive web tool for early power estimation.
+
+---
+
+##What This Project Does
+
+✔ Predicts **pre-layout power** using Random Forest  
+✔ Estimates **post-layout power** using Δ-learning (transfer learning) — without running physical layout tools  
+✔ Applies **switching-aware linear regression** to explain which circuit features contribute most to power
+
+---
+
+##Key Enhancements
+
+### 1. **Prediction**
+Model learns power behavior from benchmark datasets.
+
+### 2. **Post-layout Estimation**
+Learns ΔP = P_post – P_pre to estimate final power without layout.
+
+### 3. **Explainability / Reasoning**
+Ranks features like:
+- switching activity  
+- gate count  
+- fan-out  
+- load capacitance  
+
+to explain **why** power increases.
+
+---
+
+##Web Application (Streamlit UI)
+
+The project includes a Streamlit-based tool that allows users to:
+
+🔹 Select ISCAS benchmark (89 or 99)  
+🔹 Enter circuit gate details  
+🔹 Get:
+- pre-layout power  
+- post-layout predicted power  
+- switching-aware power estimate  
+- per-feature contribution table  
+- global feature importance
+
+---
+
+##Dataset Used
+
+ISCAS89 and ISCAS99 benchmark circuit feature tables exported from structural analysis and ML preprocessing.
+
+Files included:
+- `iscas89_features.csv`
+- `iscas99_features.csv`
+
+---
+
+##How to Run Locally
+
+### 1. Install dependencies
+```bash
+pip install streamlit pandas numpy scikit-learn
